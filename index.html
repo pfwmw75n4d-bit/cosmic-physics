@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Physics | الفيزياء الكونية</title>
+
+    <!-- Open Graph & Social Sharing Meta Tags (Cosmic Physics) -->
+    <meta name="description" content="موسوعة الفيزياء الكونية والنسبية والكم ومحاكاة انحناء الزمكان — مشروع الطالب إسماعيل حسين الزهراني، إشراف المعلم محمد بركي الجدعاني، الأول الثانوي، الفصل الخامس.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="Cosmic Physics">
+    <meta property="og:title" content="Cosmic Physics | الفيزياء الكونية">
+    <meta property="og:description" content="استكشاف أسرار الكون من انحناء الزمكان إلى أعماق الكم — 9 مجالات علمية مستقلة، محاكاة تفاعلية، حاسبات فيزيائية، ومراجع موثوقة.">
+    <meta property="og:image" content="https://images-assets.nasa.gov/image/PIA04213/PIA04213~large.jpg">
+    <meta property="og:image:alt" content="Cosmic Physics - Spacetime & Deep Space">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cosmic Physics | الفيزياء الكونية">
+    <meta name="twitter:description" content="موسوعة الفيزياء الكونية والنسبية والكم ومحاكاة انحناء الزمكان — إعداد: إسماعيل حسين الزهراني، إشراف: محمد بركي الجدعاني.">
+    <meta name="twitter:image" content="https://images-assets.nasa.gov/image/PIA04213/PIA04213~large.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal for Arabic, Inter & Fira Code for English & Equations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#04040A',
+                            900: '#090915',
+                            800: '#111126',
+                            700: '#1B1B3A',
+                        },
+                        cosmic: {
+                            purple: '#7C3AED',
+                            violet: '#9333EA',
+                            blue: '#2563EB',
+                            cyan: '#38BDF8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #04040A;
+            color: #F8FAFC;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(37, 99, 235, 0.14) 0%, transparent 45%);
+        }
+
+        /* Subtle Animated Starfield */
+        .starfield {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 140px, #38BDF8, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 80px, #C084FC, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 240px 210px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 310px 50px, #93C5FD, rgba(0,0,0,0));
+            background-size: 350px 350px;
+            opacity: 0.45;
+        }
+
+        /* Glassmorphism Cards */
+        .cosmic-card {
+            background: rgba(17, 17, 38, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cosmic-card:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 10px 35px -10px rgba(124, 58, 237, 0.35);
+            transform: translateY(-3px);
+        }
+
+        /* Equation Box */
+        .equation-box {
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            background: linear-gradient(135deg, rgba(9, 9, 21, 0.95), rgba(27, 27, 58, 0.8));
+            border-left: 4px solid #38BDF8;
+            border-right: 1px solid rgba(124, 58, 237, 0.3);
+            border-top: 1px solid rgba(124, 58, 237, 0.3);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        /* Page Fade Animation */
+        .view-section {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04040A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7C3AED, #2563EB);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+    <div class="starfield"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STATIC TOP NAVIGATION BAR (Appears ONLY at the top of the page)       -->
+    <!-- ===================================================================== -->
+    <header class="w-full border-b border-purple-900/40 bg-space-900/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Brand Identity -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-500 p-[2px] shadow-lg shadow-purple-600/30">
+                        <div class="w-full h-full bg-space-950 rounded-2xl flex items-center justify-center">
+                            <!-- Custom Atom/Spacetime Logo SVG -->
+                            <svg class="w-7 h-7 text-cyan-400 group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="2.5" fill="#9333EA" stroke="#38BDF8"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-english font-bold text-xl sm:text-2xl tracking-wide bg-gradient-to-r from-purple-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                                Cosmic Physics
+                            </span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-950 border border-purple-600/50 text-purple-300">أكاديمي</span>
+                        </div>
+                        <p class="text-xs text-slate-400">موسوعة الفيزياء الكونية والنسبية والكم</p>
+                    </div>
+                </button>
+
+                <!-- Main Static Navigation Links -->
+                <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md shadow-purple-700/30">
+                        الرئيسية
+                    </button>
+                    <button onclick="navigateTo('fields')" id="nav-fields" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-space-800 border border-transparent hover:border-purple-500/30 transition-all">
+                        المجالات العلمية (9)
+                    </button>
+                    <button onclick="navigateTo('lab')" id="nav-lab" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-space-800 border border-transparent hover:border-cyan-500/30 transition-all">
+                        مختبر المحاكاة والحاسبات
+                    </button>
+                    <button onclick="navigateTo('research')" id="nav-research" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-space-800 border border-transparent hover:border-purple-500/30 transition-all">
+                        الأبحاث والمراجع
+                    </button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-space-800 border border-transparent hover:border-blue-500/30 transition-all">
+                        التعريف بالمشروع
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN DYNAMIC CONTENT CONTAINER (Multi-page View Architecture)         -->
+    <!-- ===================================================================== -->
+    <main id="app-root" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Views are dynamically injected here by JavaScript -->
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- GLOBAL ACADEMIC FOOTER WITH MANDATORY PROJECT CREDITS                 -->
+    <!-- ===================================================================== -->
+    <footer class="w-full border-t border-purple-900/50 bg-space-900/95 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <!-- Project Identity -->
+                <div class="text-center md:text-right space-y-1">
+                    <h3 class="font-english font-bold text-xl bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                        Cosmic Physics
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        منصة علمية أكاديمية لاستكشاف قوانين الكون، انحناء الزمكان، فيزياء الكم، والحدود الفاصلة بين الحقائق المثبتة والفرضيات النظرية.
+                    </p>
+                </div>
+
+                <!-- Mandatory Project Credits Box -->
+                <div class="md:col-span-2 cosmic-card rounded-2xl p-4 border border-purple-500/30 bg-space-950/80">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-center sm:text-right">
+                        <div class="p-2 rounded-xl bg-space-900/90 border border-purple-800/30">
+                            <span class="block text-[11px] text-cyan-400 font-semibold">إعداد الطالب</span>
+                            <span class="text-sm font-bold text-white">إسماعيل حسين الزهراني</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-space-900/90 border border-purple-800/30">
+                            <span class="block text-[11px] text-purple-400 font-semibold">إشراف المعلم</span>
+                            <span class="text-sm font-bold text-white">محمد بركي الجدعاني</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-space-900/90 border border-purple-800/30">
+                            <span class="block text-[11px] text-blue-400 font-semibold">الصف الدراسي</span>
+                            <span class="text-sm font-bold text-white">الأول الثانوي</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-space-900/90 border border-purple-800/30">
+                            <span class="block text-[11px] text-indigo-400 font-semibold">الفصل</span>
+                            <span class="text-sm font-bold text-white">الخامس</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <span>جميع المحتويات العلمية موثقة وفق المراجع الفيزيائية المعتمدة (NASA, CERN, Nature Physics).</span>
+                <span class="font-english">Cosmic Physics Academic Project &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SCIENTIFIC DATABASE & APPLICATION LOGIC                               -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * Scientific Classification Constants
+         * Distinguishes rigorously between Established Scientific Facts and Theoretical Hypotheses
+         */
+        const STATUS_TYPES = {
+            FACT: {
+                label: 'حقيقة علمية ونظرية مثبتة تجريبياً',
+                enLabel: 'Established Scientific Fact & Theory',
+                badgeClass: 'bg-emerald-950/90 text-emerald-300 border-emerald-500/50',
+                dotClass: 'bg-emerald-400'
+            },
+            HYBRID: {
+                label: 'نموذج قياسي مثبت مع جوانب قيد البحث',
+                enLabel: 'Standard Model + Active Research',
+                badgeClass: 'bg-sky-950/90 text-sky-300 border-sky-500/50',
+                dotClass: 'bg-sky-400'
+            },
+            HYPOTHESIS: {
+                label: 'فرضية ونموذج رياضي نظري قيد البحث',
+                enLabel: 'Theoretical Hypothesis (Unverified)',
+                badgeClass: 'bg-amber-950/90 text-amber-300 border-amber-500/50',
+                dotClass: 'bg-amber-400'
+            }
+        };
+
+        /**
+         * Complete Database for the 9 Independent Scientific Field Pages
+         */
+        const SCIENTIFIC_FIELDS = [
+            {
+                id: 'relativity',
+                titleAr: 'النسبية العامة والخاصة',
+                titleEn: 'General & Special Relativity',
+                status: STATUS_TYPES.FACT,
+                icon: '🪐',
+                shortDesc: 'ثورة ألبرت أينشتاين التي أعادت صياغة مفاهيم المكان والزمان والكتلة والجاذبية.',
+                intro: 'تُعدّ النظرية النسبية (بشقّيها الخاصة عام 1905 والعامة عام 1915) حجر الأساس في الفيزياء الحديثة. أثبتت النسبية الخاصة أن قوانين الفيزياء ثابتة لجميع المراقبين غير المتسارعين وأن سرعة الضوء في الفراغ مطلقة، بينما فسرت النسبية العامة الجاذبية ليس كقوة خفية، بل كانحناء هندسي في نسيج الزمكان تسببه الكتلة والطاقة.',
+                explanation: 'في النسبية الخاصة، يؤدي التحرك بسرعات تقترب من سرعة الضوء (c) إلى تمدد الزمن (Time Dilation) وانكماش الطول (Length Contraction) وزيادة الكتلة النسبية، كما يربط التكافؤ الشهير بين الكتلة والطاقة. أما في النسبية العامة، فإن الأجرام فائقة الكتلة كالنجوم والثقوب السوداء تُحدث تقعراً في نسيج الزمكان رباعي الأبعاد، فتتحرك الكواكب والأشعة الضوئية في مسارات جيوديسية منحنية حولها. تم إثبات هذه النظرية عبر انحراف ضوء النجوم أثناء كسوف 1919، ودقة أنظمة تحديد المواقع (GPS)، واكتشاف موجات الجاذبية عام 2015.',
+                equations: [
+                    {
+                        name: 'معادلة أينشتاين للمجال (Einstein Field Equations)',
+                        formula: 'R_μν - ½ R g_μν + Λ g_μν = (8πG / c⁴) T_μν',
+                        meaning: 'تربط هندسة انحناء الزمكان (الطرف الأيسر) بتوزيع الكتلة والطاقة والزخم (الطرف الأيمن).'
+                    },
+                    {
+                        name: 'معامل لورنتز وتمدد الزمن (Lorentz Factor & Time Dilation)',
+                        formula: 'γ = 1 / √(1 - v²/c²)   |   Δt\' = γ · Δt',
+                        meaning: 'يصف مقدار تباطؤ الزمن لجسم يتحرك بسرعة v مقارنة بمراقب ساكن.'
+                    }
+                ],
+                examples: [
+                    'تصحيح ساعات الأقمار الصناعية لنظام GPS بمقدار 38 ميكروثانية يومياً نتيجة فرق الجاذبية والسرعة.',
+                    'عدسات الجاذبية (Gravitational Lensing) التي تُضخّم صور المجرات البعيدة خلف عناقيد المجرات.'
+                ],
+                glossary: [
+                    { ar: 'نسيج الزمكان', en: 'Spacetime Fabric' },
+                    { ar: 'تمدد الزمن', en: 'Time Dilation' },
+                    { ar: 'مبدأ التكافؤ', en: 'Equivalence Principle' },
+                    { ar: 'المسار الجيوديسي', en: 'Geodesic Path' }
+                ],
+                references: [
+                    'Einstein, A. (1915). Die Feldgleichungen der Gravitation. Sitzungsberichte der Preussischen Akademie der Wissenschaften.',
+                    'Will, C. M. (2014). The Confrontation between General Relativity and Experiment. Living Reviews in Relativity.'
+                ]
+            },
+            {
+                id: 'quantum',
+                titleAr: 'ميكانيكا الكم',
+                titleEn: 'Quantum Mechanics',
+                status: STATUS_TYPES.FACT,
+                icon: '⚛️',
+                shortDesc: 'فيزياء العالم دون الذري حيث تحكم الاحتمالات وتكميم الطاقة والتشابك الكمي سلوك المادة.',
+                intro: 'تصف ميكانيكا الكم سلوك المادة والطاقة على المقاييس الذرية ودون الذرية، حيث تنهار قوانين الفيزياء الكلاسيكية وتظهر ظواهر مدهشة مثل ازدواجية الموجة والجسيم، ومبدأ عدم اليقين، والتراكب الكمي.',
+                explanation: 'بدأت ميكانيكا الكم عام 1900 مع افتراض ماكس بلانك أن الطاقة تنبعث في حزم منفصلة تُسمى "كمّات" (Quanta). ثم طوّر نيلز بور، وإرفين شرودنغر، وفيرنر هايزنبرغ الإطار الرياضي الذي يصف الجسيمات عبر دالة موجية (Wave Function) تحدد احتمالية وجود الجسيم في موضع معين. كما أثبتت التجارب ظاهرة التشابك الكمي (Quantum Entanglement) التي ترتبط فيها حالة جسيمين لحظياً مهما تباعدت المسافات بينهما.',
+                equations: [
+                    {
+                        name: 'معادلة شرودنغر المعتمدة على الزمن (Schrödinger Equation)',
+                        formula: 'iℏ (∂Ψ / ∂t) = Ĥ Ψ',
+                        meaning: 'تصف التطور الزمني للدالة الموجية (Ψ) لنظام كمومي.'
+                    },
+                    {
+                        name: 'مبدأ عدم اليقين لهايزنبرغ (Heisenberg Uncertainty Principle)',
+                        formula: 'Δx · Δp ≥ ℏ / 2',
+                        meaning: 'يستحيل قياس موضع الجسيم (x) وزخمه (p) بدقة مطلقة في آنٍ واحد.'
+                    }
+                ],
+                examples: [
+                    'التشابك الكمي المستخدم في التشفير الكمي والحوسبة الكمومية الحديثة.',
+                    'النفق الكمي (Quantum Tunneling) الذي يسمح بحدوث الاندماج النووي داخل قلب الشمس.'
+                ],
+                glossary: [
+                    { ar: 'التراكب الكمي', en: 'Quantum Superposition' },
+                    { ar: 'التشابك الكمي', en: 'Quantum Entanglement' },
+                    { ar: 'مبدأ عدم اليقين', en: 'Uncertainty Principle' },
+                    { ar: 'الدالة الموجية', en: 'Wave Function' }
+                ],
+                references: [
+                    'Schrödinger, E. (1926). An Undulatory Theory of the Mechanics of Atoms and Molecules. Physical Review.',
+                    'Aspect, A., Dalibard, J., & Roger, G. (1982). Experimental Test of Bell\'s Inequalities. Physical Review Letters.'
+                ]
+            },
+            {
+                id: 'cosmology',
+                titleAr: 'علم الكونيات ونشأة الكون',
+                titleEn: 'Cosmology & Origin of the Universe',
+                status: STATUS_TYPES.HYBRID,
+                icon: '🌌',
+                shortDesc: 'دراسة نشأة الكون وتطوره وبنيته الكبرى من الانفجار العظيم إلى التوسع المتسارع.',
+                intro: 'يبحث علم الكونيات الفيزيائي في أصل الكون، وتطوره واسع النطاق، ومصيره النهائي. يُعدّ نموذج الانفجار العظيم الحار (Hot Big Bang) الحقيقة الرصدية المثبتة لتاريخ الكون، بينما لا تزال طبيعة الطاقة المظلمة والمادة المظلمة قيد البحث النشط.',
+                explanation: 'تشير الأرصاد الفلكية إلى أن الكون نشأ قبل نحو 13.8 مليار سنة من حالة شديدة الكثافة والحرارة، ثم بدأ بالتمدد والتبريد. الدليل القاطع على ذلك هو إشعاع الخلفية الكونية الميكروي (CMB) وتوسع المجرات وفق قانون هابل. في الوقت ذاته، تُظهر القياسات أن المادة المرئية تشكل 5% فقط من الكون، بينما تشكل المادة المظلمة 27% والطاقة المظلمة المسؤولة عن تسارع التوسع 68%.',
+                equations: [
+                    {
+                        name: 'قانون هابل-لوميتر (Hubble-Lemaître Law)',
+                        formula: 'v = H₀ · d',
+                        meaning: 'سرعة ابتعاد المجرة (v) تتناسب طردياً مع بعدها عنا (d) عبر ثابت هابل (H₀).'
+                    },
+                    {
+                        name: 'معادلة فريدمان الأولى (Friedmann Equation)',
+                        formula: '(ȧ / a)² = (8πG / 3)ρ - (kc² / a²) + (Λc² / 3)',
+                        meaning: 'تحكم معدل تمدد الكون (a) بناءً على كثافة المادة والطاقة والثابت الكوني.'
+                    }
+                ],
+                examples: [
+                    'خريطة إشعاع الخلفية الكونية الميكروي (CMB) التي التقطها مرصد بلانك الفضائي.',
+                    'الانزياح نحو الأحمر (Redshift) لأطياف المجرات البعيدة دليلاً على تمدد الفضاء نفسه.'
+                ],
+                glossary: [
+                    { ar: 'الانفجار العظيم', en: 'Big Bang' },
+                    { ar: 'الخلفية الكونية الميكروية', en: 'Cosmic Microwave Background (CMB)' },
+                    { ar: 'الطاقة المظلمة', en: 'Dark Energy' },
+                    { ar: 'الانزياح نحو الأحمر', en: 'Cosmological Redshift' }
+                ],
+                references: [
+                    'Planck Collaboration (2020). Planck 2018 results. VI. Cosmological parameters. Astronomy & Astrophysics.',
+                    'Hubble, E. (1929). A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae. PNAS.'
+                ]
+            },
+            {
+                id: 'blackholes',
+                titleAr: 'الثقوب السوداء',
+                titleEn: 'Black Holes',
+                status: STATUS_TYPES.FACT,
+                icon: '🕳️',
+                shortDesc: 'مناطق في الزمكان تبلغ فيها الجاذبية حداً لا يستطيع معه حتى الضوء الإفلات.',
+                intro: 'الثقب الأسود هو منطقة من الزمكان تنشأ غالباً عن الانهيار الجاذبي للنجوم فائقة الكتلة في نهاية دورة حياتها. بعد أن كانت حلاً رياضياً نظرياً، أصبحت الثقوب السوداء حقيقة رصدية مؤكدة بالصور المباشرة وموجات الجاذبية.',
+                explanation: 'يُحدّد الثقب الأسود بحدود تُسمى "أفق الحدث" (Event Horizon)، وهي نقطة اللاعودة التي تساوي عندها سرعة الإفلات سرعة الضوء. في المركز تقع "المتفردة" (Singularity) حيث تؤول الكثافة إلى اللانهاية وفق النسبية العامة. وفي عام 1974، تنبأ ستيفن هوكينغ نظرياً بأن الثقوب السوداء تُصدر إشعاعاً حرارياً طفيفاً نتيجة التأثيرات الكمومية قرب أفق الحدث (إشعاع هوكينغ - وهو فرضية لم تُرصد تجريبياً بعد لصغرها الشديد).',
+                equations: [
+                    {
+                        name: 'نصف قطر شفارتزشيلد (Schwarzschild Radius)',
+                        formula: 'R_s = 2GM / c²',
+                        meaning: 'يحدد نصف قطر أفق الحدث لثقب أسود غير دوار كتلته M.'
+                    },
+                    {
+                        name: 'درجة حرارة إشعاع هوكينغ (Hawking Temperature - نظري)',
+                        formula: 'T_H = (ℏ c³) / (8π G M k_B)',
+                        meaning: 'تتناسب درجة حرارة الثقب الأسود عكسياً مع كتلته.'
+                    }
+                ],
+                examples: [
+                    'أول صورة حقيقية لظل الثقب الأسود الفائق في مركز مجرة M87* بواسطة تلسكوب أفق الحدث (EHT) عام 2019.',
+                    'الثقب الأسود (Sagittarius A*) في مركز مجرتنا درب التبانة.'
+                ],
+                glossary: [
+                    { ar: 'أفق الحدث', en: 'Event Horizon' },
+                    { ar: 'المتفردة الجاذبية', en: 'Gravitational Singularity' },
+                    { ar: 'قرص التراكم', en: 'Accretion Disk' },
+                    { ar: 'إشعاع هوكينغ', en: 'Hawking Radiation' }
+                ],
+                references: [
+                    'Event Horizon Telescope Collaboration (2019). First M87 Event Horizon Telescope Results. The Astrophysical Journal Letters.',
+                    'Hawking, S. W. (1974). Black hole explosions? Nature, 248(5443), 30-31.'
+                ]
+            },
+            {
+                id: 'spacetime',
+                titleAr: 'الزمكان والجاذبية',
+                titleEn: 'Spacetime & Gravity',
+                status: STATUS_TYPES.FACT,
+                icon: '🕸️',
+                shortDesc: 'البنية الرباعية الأبعاد للكون وتموجات موجات الجاذبية عبر نسيج الفضاء.',
+                intro: 'دمج عالم الرياضيات هيرمان مينكوفسكي الأبعاد المكانية الثلاثة مع البعد الزمني الرابع في كيان متصل واحد يُعرف بـ "الزمكان" (Spacetime). وأثبتت التجارب أن الجاذبية هي مظهر هندسي لانحناء هذا النسيج.',
+                explanation: 'عندما تتسارع أجرام فائقة الكتلة، مثل اندماج ثقبين أسودين، فإنها تُحدث تموجات تنتشر بسرعة الضوء في نسيج الزمكان تُعرف باسم "موجات الجاذبية" (Gravitational Waves). ظل هذا التنبؤ لأينشتاين قيد البحث لمدة قرن كامل حتى تم رصده مباشرة في مرصد LIGO عام 2015، مما فتح نافذة جديدة تماماً لرصد الكون.',
+                equations: [
+                    {
+                        name: 'فترة الزمكان لمينكوفسكي (Minkowski Spacetime Interval)',
+                        formula: 'ds² = -c²dt² + dx² + dy² + dz²',
+                        meaning: 'مقدار ثابت لا يتغير بين أي مراقبين في الزمكان المسطح.'
+                    },
+                    {
+                        name: 'الانزياح الجاذبي نحو الأحمر (Gravitational Redshift)',
+                        formula: 'z ≈ GM / (r c²)',
+                        meaning: 'فقدان الفوتونات لطاقتها وتمدد طولها الموجي أثناء صعودها من بئر جاذبية.'
+                    }
+                ],
+                examples: [
+                    'رصد موجات الجاذبية (GW150914) الناتجة عن تصادم ثقبين أسودين على بعد 1.3 مليار سنة ضوئية.',
+                    'تباطؤ الساعة الذرية في الطوابق السفلية مقارنة بأعلى ناطحات السحاب.'
+                ],
+                glossary: [
+                    { ar: 'موجات الجاذبية', en: 'Gravitational Waves' },
+                    { ar: 'زمكان مينكوفسكي', en: 'Minkowski Spacetime' },
+                    { ar: 'بئر الجاذبية', en: 'Gravity Well' },
+                    { ar: 'تباطؤ الإطار المرجعي', en: 'Frame-Dragging' }
+                ],
+                references: [
+                    'Abbott, B. P. et al. (LIGO Scientific Collaboration) (2016). Observation of Gravitational Waves from a Binary Black Hole Merger. Physical Review Letters.',
+                    'Misner, C. W., Thorne, K. S., & Wheeler, J. A. (1973). Gravitation. W. H. Freeman.'
+                ]
+            },
+            {
+                id: 'particles',
+                titleAr: 'فيزياء الجسيمات',
+                titleEn: 'Particle Physics',
+                status: STATUS_TYPES.FACT,
+                icon: '🔬',
+                shortDesc: 'استكشاف اللبنات الأولية للمادة والقوى الأساسية الأربع عبر مسرعات الجسيمات.',
+                intro: 'تدرس فيزياء الجسيمات المكونات الأساسية للمادة والإشعاع والتفاعلات بينها. يُعدّ "النموذج المعياري" (Standard Model) أحد أدق النظريات العلمية في التاريخ، حيث يصنف جميع الجسيمات الأولية المعروفة.',
+                explanation: 'يقسم النموذج المعياري الجسيمات إلى "فرميونات" تشكل المادة (مثل الكواركات واللبتونات كالإلكترون)، و"بوزونات" تحمل القوى الأساسية: الفوتون (الكهرومغناطيسية)، الغلوون (النووية القوية)، وبوزونات W وZ (النووية الضعيفة). وفي عام 2012، اكتشف مصادم الهادرونات الكبير (LHC) في منظمة CERN "بوزون هيغز" الذي يمنح الجسيمات كتلتها.',
+                equations: [
+                    {
+                        name: 'معادلة ديراك للجسيمات النسبية (Dirac Equation)',
+                        formula: '(iγ^μ ∂_μ - m)ψ = 0',
+                        meaning: 'تجمع بين ميكانيكا الكم والنسبية الخاصة وتنبأت بوجود المادة المضادة.'
+                    },
+                    {
+                        name: 'الطاقة الكلية النسبية للجسيم (Relativistic Energy-Momentum Relation)',
+                        formula: 'E² = (pc)² + (m₀c²)²',
+                        meaning: 'تربط طاقة الجسيم بزخمه وكتلته السكونية (وتنطبق على الفوتونات عديمة الكتلة).'
+                    }
+                ],
+                examples: [
+                    'اكتشاف بوزون هيغز (Higgs Boson) في مختبر CERN عام 2012.',
+                    'استخدام التصوير المقطعي بالإصدار البوزيتروني (PET Scan) في الطب الحديث.'
+                ],
+                glossary: [
+                    { ar: 'النموذج المعياري', en: 'Standard Model' },
+                    { ar: 'بوزون هيغز', en: 'Higgs Boson' },
+                    { ar: 'الكواركات واللبتونات', en: 'Quarks & Leptons' },
+                    { ar: 'المادة المضادة', en: 'Antimatter' }
+                ],
+                references: [
+                    'ATLAS & CMS Collaborations (2012). Observation of a new particle in the search for the Standard Model Higgs boson. Physics Letters B.',
+                    'Griffiths, D. (2008). Introduction to Elementary Particles. Wiley-VCH.'
+                ]
+            },
+            {
+                id: 'warpdrive',
+                titleAr: 'محركات الالتواء والسفر بين النجوم',
+                titleEn: 'Warp Drives & Interstellar Travel',
+                status: STATUS_TYPES.HYPOTHESIS,
+                icon: '🚀',
+                shortDesc: 'نماذج رياضية نظرية لطي الزمكان لتجاوز قيود المسافات الفلكية الشاسعة.',
+                intro: 'تمنع النسبية الخاصة أي جسم مادي من التحرك بسرعة تساوي أو تفوق سرعة الضوء عبر الفضاء. لكن في عام 1994، اقترح الفيزيائي ميغيل ألكوبيير حلاً رياضياً لمعادلات أينشتاين يسمح بـ "طي الزمكان" نفسه حول مركبة فضائية. يُصنف هذا المجال كـ "فرضية نظرية متقدمة" تواجه تحديات فيزيائية هائلة.',
+                explanation: 'يعتمد مفهوم "محرك ألكوبيير" (Alcubierre Warp Drive) على ضغط نسيج الزمكان أمام المركبة وتمديده خلفها، مما يخلق "فقاعة التواء" (Warp Bubble) تتحرك بالفضاء نفسه دون أن تتجاوز المركبة سرعة الضوء محلياً داخل الفقاعة. ومع ذلك، يتطلب هذا النموذج وجود "طاقة سالبة" أو "مادة غريبة" (Exotic Matter) ذات كثافة طاقة سالبة لم يتم إنتاجها بكميات كبيرة في المختبر بعد.',
+                equations: [
+                    {
+                        name: 'مترية ألكوبيير للالتواء (Alcubierre Metric)',
+                        formula: 'ds² = -c²dt² + [dx - v_s f(r_s)dt]² + dy² + dz²',
+                        meaning: 'تصف هندسة الزمكان لفقاعة التواء تتحرك بسرعة ظاهرية v_s.'
+                    },
+                    {
+                        name: 'شرط كثافة الطاقة السالبة (Negative Energy Density Requirement)',
+                        formula: 'T^00 = - (c⁴ / 8πG) · (v_s² ρ² / 4r_s²) (df/dr_s)² < 0',
+                        meaning: 'يُظهر الحاجة إلى كثافة طاقة سالبة للحفاظ على استقرار فقاعة الالتواء.'
+                    }
+                ],
+                examples: [
+                    'تأثير كازيمير (Casimir Effect) الذي يثبت إمكانية وجود طاقة سالبة مجهرية بين لوحين معدنيين.',
+                    'أبحاث (Eagleworks) في وكالة ناسا لدراسة النماذج الهندسية لتقليل الطاقة المطلوبة للالتواء.'
+                ],
+                glossary: [
+                    { ar: 'محرك الالتواء', en: 'Warp Drive' },
+                    { ar: 'فقاعة الالتواء', en: 'Warp Bubble' },
+                    { ar: 'المادة الغريبة', en: 'Exotic Matter' },
+                    { ar: 'الثقوب الدودية', en: 'Wormholes (Einstein-Rosen Bridges)' }
+                ],
+                references: [
+                    'Alcubierre, M. (1994). The warp drive: hyper-fast travel within general relativity. Classical and Quantum Gravity, 11(5), L73.',
+                    'Lentz, E. W. (2021). Breaking the warp barrier: hyper-fast solitons in Einstein–Maxwell-plasma theory. Classical and Quantum Gravity.'
+                ]
+            },
+            {
+                id: 'astrophysics',
+                titleAr: 'الفيزياء الفلكية',
+                titleEn: 'Astrophysics',
+                status: STATUS_TYPES.FACT,
+                icon: '🔭',
+                shortDesc: 'تطبيق قوانين الفيزياء والكيمياء لفهم ولادة النجوم والمجرات والكواكب الخارجية.',
+                intro: 'تُطبّق الفيزياء الفلكية مبادئ الديناميكا الحرارية، والفيزياء النووية، والكهرومغناطيسية، والنسبية لتفسير الظواهر المرصودة في الأجرام السماوية، بدءاً من تفاعلات الاندماج في باطن النجوم وحتى انفجارات المستعرات العظمى.',
+                explanation: 'تعيش النجوم في حالة توازن دقيق يُسمى "التوازن الهيدروستاتيكي" بين قوة الجاذبية التي تسحب المادة للداخل وضغط الإشعاع الناتج عن الاندماج النووي الذي يدفع للخارج. عندما ينفد وقود النجم، يحدد مقدار كتلته مصيره النهائي: إما قزم أبيض، أو نجم نيوتروني فائق الكثافة، أو ثقب أسود بعد انفجار مستعر أعظم (Supernova) يُثري الكون بالعناصر الثقيلة.',
+                equations: [
+                    {
+                        name: 'معادلة التوازن الهيدروستاتيكي للنجم (Hydrostatic Equilibrium)',
+                        formula: 'dP / dr = - (G M(r) ρ(r)) / r²',
+                        meaning: 'توازن تدرج الضغط الداخلي مع قوة الجاذبية في كل طبقة من طبقات النجم.'
+                    },
+                    {
+                        name: 'قانون ستيفان-بولتزمان للمعان النجوم (Stefan-Boltzmann Law)',
+                        formula: 'L = 4π R² σ T⁴',
+                        meaning: 'يربط سطوع النجم (L) بنصف قطره (R) ودرجة حرارة سطحه (T).'
+                    }
+                ],
+                examples: [
+                    'رصد أكثر من 5,700 كوكب خارج المجموعة الشمسية (Exoplanets) بواسطة تلسكوبي كيبلر وجيمس ويب.',
+                    'تخليق العناصر الثقيلة كالذهب والبلاتين أثناء تصادم النجوم النيوترونية (Kilonova).'
+                ],
+                glossary: [
+                    { ar: 'التوازن الهيدروستاتيكي', en: 'Hydrostatic Equilibrium' },
+                    { ar: 'المستعر الأعظم', en: 'Supernova' },
+                    { ar: 'النجم النيوتروني', en: 'Neutron Star' },
+                    { ar: 'الكواكب الخارجية', en: 'Exoplanets' }
+                ],
+                references: [
+                    'Carroll, B. W., & Ostlie, D. A. (2017). An Introduction to Modern Astrophysics. Cambridge University Press.',
+                    'NASA James Webb Space Telescope (JWST) Early Release Observations (2022-2025).'
+                ]
+            },
+            {
+                id: 'stringtheory',
+                titleAr: 'نظرية الأوتار',
+                titleEn: 'String Theory',
+                status: STATUS_TYPES.HYPOTHESIS,
+                icon: '🎻',
+                shortDesc: 'محاولة رياضية طموحة لتوحيد النسبية العامة وميكانيكا الكم في نظرية كل شيء.',
+                intro: 'تُعدّ نظرية الأوتار إطاراً نظرياً متقدماً يسعى لحل أعظم معضلة في الفيزياء الحديثة: التوفيق بين النسبية العامة (الجاذبية) وميكانيكا الكم. يجب التأكيد علمياً على أنها لا تزال "فرضية رياضية" لم تخضع للتحقق التجريبي المباشر حتى اليوم.',
+                explanation: 'تفترض النظرية أن الجسيمات الأولية ليست نقاطاً صفرية الأبعاد، بل هي خيوط أحادية البعد متناهية الصغر من الطاقة تُسمى "أوتاراً" (Strings) تهتز بترددات مختلفة؛ فكل نمط اهتزاز يظهر لنا كجسيم مختلف (إلكترون، كوارك، أو غرافيتون). ولتحقيق الاتساق الرياضي، تتطلب نظرية الأوتار الفائقة ونظرية M وجود 10 أو 11 بُعداً مكانياً وزمنياً، حيث تكون الأبعاد الإضافية ملتفة على نفسها بمقياس بلانك.',
+                equations: [
+                    {
+                        name: 'فعل نامبو-غوتو للوتر النسبي (Nambu-Goto Action)',
+                        formula: 'S = - T₀ ∫ dτ dσ √(-det(γ_ab))',
+                        meaning: 'يصف المساحة التي يمسحها الوتر المهتز في الزمكان (Worldsheet).'
+                    },
+                    {
+                        name: 'طول بلانك المميز لمقياس الأوتار (Planck Length)',
+                        formula: 'ℓ_P = √(ℏ G / c³) ≈ 1.616 × 10⁻³⁵ m',
+                        meaning: 'المقياس المجهري الفائق الذي تظهر عنده الطبيعة الوترية للجسيمات.'
+                    }
+                ],
+                examples: [
+                    'تنبؤ النظرية بوجود جسيم "الغرافيتون" (Graviton) الحامل لقوة الجاذبية كمومياً.',
+                    'مبدأ الهولوغرام (AdS/CFT Correspondence) الذي ربط الجاذبية بنظريات الحقول الكمومية.'
+                ],
+                glossary: [
+                    { ar: 'نظرية كل شيء', en: 'Theory of Everything (ToE)' },
+                    { ar: 'الأبعاد الإضافية الملتفة', en: 'Compactified Extra Dimensions' },
+                    { ar: 'الغرافيتون', en: 'Graviton' },
+                    { ar: 'التناظر الفائق', en: 'Supersymmetry (SUSY)' }
+                ],
+                references: [
+                    'Green, M. B., Schwarz, J. H., & Witten, E. (1987). Superstring Theory. Cambridge University Press.',
+                    'Maldacena, J. (1998). The Large N Limit of Superconformal Field Theories and Supergravity. Advances in Theoretical and Mathematical Physics.'
+                ]
+            }
+        ];
+
+        /**
+         * Curated Academic Papers & Credible Sources
+         */
+        const RESEARCH_PAPERS = [
+            {
+                title: 'The Field Equations of Gravitation (معادلات المجال للجاذبية)',
+                author: 'Albert Einstein',
+                year: '1915',
+                journal: 'Prussian Academy of Sciences',
+                field: 'النسبية العامة والزمكان',
+                type: 'FACT',
+                summary: 'الورقة التأسيسية التي صاغت الجاذبية بوصفها انحناءً هندسياً للزمكان نتيجة توزيع الكتلة والطاقة.',
+                sourceUrl: 'https://einsteinpapers.press.princeton.edu/'
+            },
+            {
+                title: 'Observation of Gravitational Waves from a Binary Black Hole Merger',
+                author: 'LIGO Scientific Collaboration & Virgo Collaboration',
+                year: '2016',
+                journal: 'Physical Review Letters (PRL)',
+                field: 'الزمكان والجاذبية',
+                type: 'FACT',
+                summary: 'أول رصد مباشر لموجات الجاذبية بعد 100 عام من تنبؤ أينشتاين، مؤكداً وجود الثقوب السوداء المزدوجة.',
+                sourceUrl: 'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102'
+            },
+            {
+                title: 'First M87 Event Horizon Telescope Results: The Shadow of the Supermassive Black Hole',
+                author: 'Event Horizon Telescope (EHT) Collaboration',
+                year: '2019',
+                journal: 'The Astrophysical Journal Letters',
+                field: 'الثقوب السوداء والفيزياء الفلكية',
+                type: 'FACT',
+                summary: 'التقاط أول صورة حقيقية لظل أفق الحدث لثقب أسود فائق الكتلة في مجرة M87.',
+                sourceUrl: 'https://eventhorizontelescope.org/'
+            },
+            {
+                title: 'Observation of a New Particle in the Search for the Standard Model Higgs Boson',
+                author: 'ATLAS & CMS Collaborations (CERN)',
+                year: '2012',
+                journal: 'Physics Letters B',
+                field: 'فيزياء الجسيمات وميكانيكا الكم',
+                type: 'FACT',
+                summary: 'إثبات وجود بوزون هيغز في مصادم الهادرونات الكبير، مما أكمل النموذج المعياري لفيزياء الجسيمات.',
+                sourceUrl: 'https://home.cern/science/physics/higgs-boson'
+            },
+            {
+                title: 'Black Hole Explosions? (إشعاع هوكينغ الكمومي)',
+                author: 'Stephen W. Hawking',
+                year: '1974',
+                journal: 'Nature',
+                field: 'الثقوب السوداء وميكانيكا الكم',
+                type: 'HYPOTHESIS',
+                summary: 'دراسة نظرية رائدة تربط ميكانيكا الكم بالثقوب السوداء، متنبئة بتبخرها البطيء عبر إشعاع حراري.',
+                sourceUrl: 'https://www.nature.com/articles/248030a0'
+            },
+            {
+                title: 'The Warp Drive: Hyper-Fast Travel Within General Relativity',
+                author: 'Miguel Alcubierre',
+                year: '1994',
+                journal: 'Classical and Quantum Gravity',
+                field: 'محركات الالتواء والسفر بين النجوم',
+                type: 'HYPOTHESIS',
+                summary: 'نموذج رياضي يوضح إمكانية انكماش الفضاء أمام مركبة وتمدده خلفها ضمن معادلات النسبية العامة.',
+                sourceUrl: 'https://arxiv.org/abs/gr-qc/0009013'
+            }
+        ];
+
+        // Current State
+        let currentView = 'home';
+        let currentFieldId = null;
+        let simAnimationFrame = null;
+
+        /**
+         * Navigation Controller (Switches independent views & scrolls smoothly to top)
+         */
+        function navigateTo(view, fieldId = null) {
+            if (simAnimationFrame) {
+                cancelAnimationFrame(simAnimationFrame);
+                simAnimationFrame = null;
+            }
+
+            currentView = view;
+            currentFieldId = fieldId;
+
+            // Update Navbar Active State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-space-800 border border-transparent hover:border-purple-500/30 transition-all';
+            });
+
+            const activeNavId = view === 'field-detail' ? 'nav-fields' : `nav-${view}`;
+            const activeBtn = document.getElementById(activeNavId);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md shadow-purple-700/30';
+            }
+
+            renderView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Main View Renderer
+         */
+        function renderView() {
+            const root = document.getElementById('app-root');
+
+            if (currentView === 'home') {
+                root.innerHTML = renderHomePage();
+                initHeroSpacetimeCanvas();
+            } else if (currentView === 'fields') {
+                root.innerHTML = renderFieldsDirectoryPage();
+            } else if (currentView === 'field-detail') {
+                const field = SCIENTIFIC_FIELDS.find(f => f.id === currentFieldId) || SCIENTIFIC_FIELDS[0];
+                root.innerHTML = renderSingleFieldPage(field);
+            } else if (currentView === 'lab') {
+                root.innerHTML = renderLabPage();
+                initInteractiveSpacetimeLab();
+                calculateAllPhysics();
+            } else if (currentView === 'research') {
+                root.innerHTML = renderResearchPage();
+            } else if (currentView === 'about') {
+                root.innerHTML = renderAboutPage();
+            }
+        }
+
+        /* =========================================================================
+         * 1. HOME PAGE VIEW
+         * ========================================================================= */
+        function renderHomePage() {
+            return `
+            <div class="view-section space-y-12">
+                <!-- Hero Section with Spacetime Curvature Visualization & Scientific Intro -->
+                <section class="cosmic-card rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Scientific Introduction -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/90 border border-purple-500/40 text-xs sm:text-sm text-cyan-300 font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                <span>مشروع الفيزياء الكونية | Cosmic Physics</span>
+                            </div>
+
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
+                                استكشاف أسرار الكون من 
+                                <span class="bg-gradient-to-r from-purple-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                                    انحناء الزمكان
+                                </span>
+                                إلى أعماق الكم
+                            </h1>
+
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                                كما صاغها الفيزيائي جون ويلر: 
+                                <em class="text-cyan-300 font-semibold">"الزمكان يُخبر المادة كيف تتحرك، والمادة تُخبر الزمكان كيف ينحني"</em>. 
+                                تقدم هذه المنصة الأكاديمية رحلة علمية موثقة عبر 9 مجالات فيزيائية كبرى، مع التمييز الصارم بين 
+                                <span class="text-emerald-400 font-bold">الحقائق العلمية المثبتة</span> و
+                                <span class="text-amber-400 font-bold">الفرضيات النظرية قيد البحث</span>.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigateTo('fields')" class="px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 shadow-lg shadow-purple-700/30 transition-all">
+                                    تصفح المجالات التسعة
+                                </button>
+                                <button onclick="navigateTo('lab')" class="px-6 py-3 rounded-xl font-bold text-cyan-300 bg-space-900 border border-cyan-500/40 hover:bg-space-800 transition-all">
+                                    تجربة محاكاة الزمكان 3D
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main Hero Visual: Interactive Spacetime Curvature Gravity Well -->
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl bg-space-950/90 border border-cyan-500/30 p-4 shadow-2xl">
+                                <div class="flex items-center justify-between mb-2 px-1">
+                                    <span class="text-xs font-bold text-cyan-300">تمثيل حي لانحناء الزمكان (Spacetime Curvature)</span>
+                                    <span class="font-mono text-[11px] text-purple-400">G_μν = 8πT_μν</span>
+                                </div>
+                                <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-space-950 relative">
+                                    <canvas id="heroSpacetimeCanvas" class="w-full h-full block"></canvas>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-2 text-center">
+                                    تشوه الشبكة الرباعية الأبعاد حول جرم فائق الكتلة وانحراف مسار الفوتونات (Gravitational Lensing).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Epistemological Clarity Banner: Facts vs Hypotheses -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="cosmic-card rounded-2xl p-6 border-r-4 border-r-emerald-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <h2 class="text-lg font-bold text-emerald-300">الحقائق العلمية والنظريات المثبتة (Established Facts)</h2>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            تشمل القوانين والنظريات التي اجتازت اختبارات تجريبية ورصدية صارمة ومتكررة، مثل <strong>النسبية العامة والخاصة، ميكانيكا الكم، النموذج المعياري للجسيمات، والثقوب السوداء</strong> المرصودة بالتلسكوبات ومراصد موجات الجاذبية.
+                        </p>
+                    </div>
+
+                    <div class="cosmic-card rounded-2xl p-6 border-r-4 border-r-amber-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <h2 class="text-lg font-bold text-amber-300">الفرضيات والنماذج النظرية (Theoretical Hypotheses)</h2>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            تشمل النماذج الرياضية المتقدمة التي تتسق مع المعادلات الفيزيائية لكنها لم تُثبت تجريبياً بعد، مثل <strong>نظرية الأوتار، محركات الالتواء (Alcubierre Drive)، وإشعاع هوكينغ</strong>، ونوضح ذلك بوضوح في كل صفحة.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Quick Access Grid to All 9 Scientific Fields -->
+                <section class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">المجالات العلمية التسعة</h2>
+                            <p class="text-sm text-slate-400">اختر أي مجال للانتقال إلى صفحته المستقلة الكاملة بالمعادلات والأمثلة والمراجع</p>
+                        </div>
+                        <button onclick="navigateTo('fields')" class="text-sm text-cyan-400 hover:text-cyan-300 font-bold">
+                            عرض الدليل المفصل &larr;
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${SCIENTIFIC_FIELDS.map((field, index) => `
+                            <div onclick="navigateTo('field-detail', '${field.id}')" class="cosmic-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="text-3xl">${field.icon}</span>
+                                        <span class="text-[11px] px-2.5 py-1 rounded-full border ${field.status.badgeClass} font-semibold">
+                                            ${field.status === STATUS_TYPES.FACT ? 'مثبتة علمياً' : field.status === STATUS_TYPES.HYBRID ? 'نموذج قياسي' : 'فرضية نظرية'}
+                                        </span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                        ${index + 1}. ${field.titleAr}
+                                    </h3>
+                                    <p class="font-english text-xs text-purple-300 mb-3">${field.titleEn}</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">
+                                        ${field.shortDesc}
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-cyan-400">
+                                    <span>فتح الصفحة المستقلة</span>
+                                    <span class="group-hover:-translate-x-1 transition-transform">&larr;</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * 2. ALL 9 SCIENTIFIC FIELDS DIRECTORY PAGE
+         * ========================================================================= */
+        function renderFieldsDirectoryPage() {
+            return `
+            <div class="view-section space-y-8">
+                <div class="cosmic-card rounded-3xl p-6 sm:p-8 border border-purple-500/30">
+                    <h1 class="text-2xl sm:text-4xl font-black text-white mb-2">فهرس المجالات الفيزيائية المستقلة</h1>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        يحتوي كل مجال من المجالات التسعة التالية على صفحة مستقلة متكاملة تتضمن: المقدمة العلمية، الشرح المفصل، المعادلات الرياضية الأساسية، الأمثلة الكونية والتطبيقية، قاموس المصطلحات (عربي / إنجليزي)، والمراجع الأكاديمية.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${SCIENTIFIC_FIELDS.map((field, idx) => `
+                        <article class="cosmic-card rounded-2xl p-6 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="w-10 h-10 rounded-xl bg-space-900 border border-purple-500/30 flex items-center justify-center text-xl">
+                                        ${field.icon}
+                                    </span>
+                                    <span class="font-mono text-xs text-slate-400">FIELD #0${idx + 1}</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-bold text-white">${field.titleAr}</h2>
+                                    <p class="font-english text-xs text-cyan-400">${field.titleEn}</p>
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold ${field.status.badgeClass}">
+                                    <span class="w-2 h-2 rounded-full ${field.status.dotClass}"></span>
+                                    <span>${field.status.label}</span>
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed pt-1">
+                                    ${field.shortDesc}
+                                </p>
+                            </div>
+
+                            <button onclick="navigateTo('field-detail', '${field.id}')" class="mt-6 w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-purple-600/90 to-blue-600/90 hover:from-purple-500 hover:to-blue-500 transition-all shadow-md">
+                                دخول صفحة ${field.titleAr} &larr;
+                            </button>
+                        </article>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * 3. INDEPENDENT DEDICATED PAGE FOR EACH OF THE 9 SCIENTIFIC FIELDS
+         * ========================================================================= */
+        function renderSingleFieldPage(field) {
+            const currentIndex = SCIENTIFIC_FIELDS.findIndex(f => f.id === field.id);
+            const prevField = SCIENTIFIC_FIELDS[(currentIndex - 1 + SCIENTIFIC_FIELDS.length) % SCIENTIFIC_FIELDS.length];
+            const nextField = SCIENTIFIC_FIELDS[(currentIndex + 1) % SCIENTIFIC_FIELDS.length];
+
+            return `
+            <div class="view-section space-y-8">
+                <!-- Top Breadcrumb & Quick Field Switcher -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-space-900/80 border border-purple-800/40 rounded-2xl p-4">
+                    <button onclick="navigateTo('fields')" class="text-sm font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-2">
+                        <span>&rarr;</span>
+                        <span>العودة إلى قائمة المجالات التسعة</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 overflow-x-auto max-w-full py-1">
+                        ${SCIENTIFIC_FIELDS.map((f, i) => `
+                            <button onclick="navigateTo('field-detail', '${f.id}')" title="${f.titleAr}"
+                                class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${f.id === field.id ? 'bg-purple-600 text-white' : 'bg-space-800 text-slate-400 hover:text-white'}">
+                                ${i + 1}. ${f.titleAr.split(' ')[0]}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Field Header Banner -->
+                <header class="cosmic-card rounded-3xl p-6 sm:p-10 border border-purple-500/40">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-bold ${field.status.badgeClass}">
+                                <span class="w-2.5 h-2.5 rounded-full ${field.status.dotClass}"></span>
+                                <span>${field.status.label}</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-black text-white flex items-center gap-3">
+                                <span>${field.icon}</span>
+                                <span>${field.titleAr}</span>
+                            </h1>
+                            <p class="font-english text-base sm:text-lg text-cyan-300 font-medium tracking-wide">
+                                ${field.titleEn} &mdash; <span class="text-slate-400 text-sm">${field.status.enLabel}</span>
+                            </p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Main Academic Article Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left/Main Column: Intro, Detailed Explanation, Equations, Examples -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- 1. Introduction -->
+                        <section class="cosmic-card rounded-2xl p-6 sm:p-8 space-y-3">
+                            <h2 class="text-xl font-bold text-purple-300 border-b border-purple-800/40 pb-2">
+                                1. المقدمة العلمية (Scientific Introduction)
+                            </h2>
+                            <p class="text-slate-200 leading-loose text-base">
+                                ${field.intro}
+                            </p>
+                        </section>
+
+                        <!-- 2. Detailed Explanation -->
+                        <section class="cosmic-card rounded-2xl p-6 sm:p-8 space-y-3">
+                            <h2 class="text-xl font-bold text-cyan-300 border-b border-cyan-800/40 pb-2">
+                                2. الشرح الفيزيائي المفصل (Detailed Explanation)
+                            </h2>
+                            <p class="text-slate-200 leading-loose text-base">
+                                ${field.explanation}
+                            </p>
+                        </section>
+
+                        <!-- 3. Key Mathematical Equations -->
+                        <section class="cosmic-card rounded-2xl p-6 sm:p-8 space-y-4">
+                            <h2 class="text-xl font-bold text-blue-300 border-b border-blue-800/40 pb-2">
+                                3. المعادلات الرياضية الأساسية (Fundamental Equations)
+                            </h2>
+                            <div class="space-y-4">
+                                ${field.equations.map(eq => `
+                                    <div class="rounded-xl bg-space-950/90 border border-purple-700/40 p-4 space-y-2">
+                                        <div class="text-sm font-bold text-purple-300">${eq.name}</div>
+                                        <div class="equation-box rounded-lg p-3.5 text-base sm:text-lg text-cyan-300 font-semibold overflow-x-auto">
+                                            ${eq.formula}
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-slate-300">${eq.meaning}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- 4. Practical & Cosmic Examples -->
+                        <section class="cosmic-card rounded-2xl p-6 sm:p-8 space-y-4">
+                            <h2 class="text-xl font-bold text-emerald-300 border-b border-emerald-800/40 pb-2">
+                                4. أمثلة تطبيقية وأرصاد كونية (Examples & Observations)
+                            </h2>
+                            <ul class="space-y-3">
+                                ${field.examples.map(ex => `
+                                    <li class="flex items-start gap-3 text-slate-200 text-sm sm:text-base leading-relaxed">
+                                        <span class="text-cyan-400 font-bold mt-1">&#10022;</span>
+                                        <span>${ex}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </section>
+                    </div>
+
+                    <!-- Right Sidebar: Bilingual Glossary & Academic References -->
+                    <aside class="lg:col-span-4 space-y-6">
+                        <!-- Bilingual Glossary -->
+                        <div class="cosmic-card rounded-2xl p-6 space-y-4">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <span class="text-cyan-400">📖</span>
+                                <span>قاموس المصطلحات العلمية</span>
+                            </h3>
+                            <div class="divide-y divide-slate-800">
+                                ${field.glossary.map(term => `
+                                    <div class="py-3 flex flex-col gap-0.5">
+                                        <span class="text-sm font-bold text-purple-300">${term.ar}</span>
+                                        <span class="font-english text-xs text-slate-300" dir="ltr">${term.en}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Credible References -->
+                        <div class="cosmic-card rounded-2xl p-6 space-y-4">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <span class="text-purple-400">📚</span>
+                                <span>المراجع العلمية الموثوقة</span>
+                            </h3>
+                            <ul class="space-y-3">
+                                ${field.references.map(ref => `
+                                    <li class="p-3 rounded-xl bg-space-950/80 border border-slate-800 font-english text-xs text-slate-300 leading-relaxed" dir="ltr">
+                                        ${ref}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Lab Callout -->
+                        <div class="rounded-2xl p-6 bg-gradient-to-br from-purple-900/50 to-blue-900/50 border border-cyan-500/40 space-y-3">
+                            <h4 class="font-bold text-white text-base">جرّب المحاكاة والحاسبات</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                اختبر انحناء الزمكان واحسب تمدد الزمن ونصف قطر الثقب الأسود مباشرة في مختبر الموقع.
+                            </p>
+                            <button onclick="navigateTo('lab')" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-extrabold text-xs transition-all">
+                                الانتقال إلى المختبر التفاعلي &larr;
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Previous / Next Field Navigation Footer -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <button onclick="navigateTo('field-detail', '${prevField.id}')" class="cosmic-card rounded-2xl p-4 text-right hover:border-purple-400">
+                        <span class="text-xs text-slate-400 block">&rarr; المجال السابق</span>
+                        <span class="text-base font-bold text-white">${prevField.icon} ${prevField.titleAr}</span>
+                    </button>
+                    <button onclick="navigateTo('field-detail', '${nextField.id}')" class="cosmic-card rounded-2xl p-4 text-left hover:border-cyan-400">
+                        <span class="text-xs text-slate-400 block">المجال التالي &larr;</span>
+                        <span class="text-base font-bold text-white">${nextField.titleAr} ${nextField.icon}</span>
+                    </button>
+                </div>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * 4. INTERACTIVE SPACETIME CURVATURE SIMULATION & CALCULATORS LAB PAGE
+         * ========================================================================= */
+        function renderLabPage() {
+            return `
+            <div class="view-section space-y-10">
+                <!-- Header -->
+                <div class="cosmic-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30">
+                    <h1 class="text-2xl sm:text-4xl font-black text-white mb-2">
+                        مختبر المحاكاة الفيزيائية والحاسبات التفاعلية
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        تفاعل مع نسيج الزمكان مباشرة عبر تغيير كتلة الجرم السماوي وإطلاق الفوتونات والأقمار الصناعية، واستخدم الحاسبات النسبية والكمومية الدقيقة.
+                    </p>
+                </div>
+
+                <!-- Interactive Spacetime Curvature Canvas Lab -->
+                <section class="cosmic-card rounded-3xl p-6 sm:p-8 border border-purple-500/40 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-cyan-300">
+                                1. محاكاة انحناء نسيج الزمكان (Interactive Spacetime Fabric Simulation)
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400">
+                                انقر في أي مكان داخل الشبكة لإطلاق جسيم/فوتون ومشاهدة انحراف مساره بفعل الجاذبية!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="spawnTestParticle()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-bold text-xs transition-all">
+                                + إطلاق فوتون/كوكب
+                            </button>
+                            <button onclick="clearParticles()" class="px-4 py-2 rounded-xl bg-space-800 hover:bg-space-700 text-slate-200 border border-slate-600 font-bold text-xs transition-all">
+                                مسح الجسيمات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Controls -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-space-950/80 p-4 rounded-2xl border border-purple-900/40">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-purple-300">كتلة الجرم المركزي (Celestial Mass M)</span>
+                                <span id="massValueLabel" class="font-mono text-cyan-300">65 M☉</span>
+                            </div>
+                            <input type="range" id="massSlider" min="10" max="150" value="65" class="w-full accent-purple-500 cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-blue-300">كثافة شبكة الزمكان (Spacetime Grid Density)</span>
+                                <span id="gridValueLabel" class="font-mono text-cyan-300">24 × 16</span>
+                            </div>
+                            <input type="range" id="gridSlider" min="14" max="34" value="24" class="w-full accent-cyan-400 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Interactive Canvas Container -->
+                    <div class="w-full h-[360px] sm:h-[440px] rounded-2xl overflow-hidden border border-cyan-500/30 bg-space-950 relative">
+                        <canvas id="labSpacetimeCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                        <div class="absolute bottom-3 right-3 bg-space-900/85 backdrop-blur px-3 py-1.5 rounded-lg border border-purple-500/30 text-[11px] text-slate-300 pointer-events-none">
+                            انقر أو المس الشاشة لإطلاق جسيم في المدار
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Physics Calculators Grid -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-extrabold text-white">2. الحاسبات الفيزيائية النسبية (Relativistic Calculators)</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Calculator 1: Time Dilation -->
+                        <div class="cosmic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-950 text-purple-300 border border-purple-600/40">النسبية الخاصة</span>
+                                <h3 class="text-lg font-bold text-white">حاسبة تمدد الزمن (Time Dilation)</h3>
+                                <div class="equation-box p-2.5 rounded-lg text-xs text-cyan-300">
+                                    t' = t / √(1 - v²/c²)
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <label class="block text-xs text-slate-300">الزمن على الأرض (بالسنوات): <span id="tdTimeVal" class="font-mono text-cyan-300 font-bold">10</span></label>
+                                    <input type="range" id="tdTimeInput" min="1" max="100" value="10" oninput="calculateAllPhysics()" class="w-full accent-purple-500">
+                                    
+                                    <label class="block text-xs text-slate-300">سرعة المركبة (% من سرعة الضوء c): <span id="tdVelVal" class="font-mono text-cyan-300 font-bold">80%</span></label>
+                                    <input type="range" id="tdVelInput" min="1" max="99" value="80" oninput="calculateAllPhysics()" class="w-full accent-cyan-400">
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-space-950 border border-purple-600/40">
+                                <span class="text-xs text-slate-400 block">الزمن المنقضي للمراقب على الأرض:</span>
+                                <span id="tdResult" class="text-xl font-black text-cyan-300 font-mono">16.67 سنة</span>
+                            </div>
+                        </div>
+
+                        <!-- Calculator 2: Schwarzschild Radius -->
+                        <div class="cosmic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-950 text-blue-300 border border-blue-600/40">الثقوب السوداء</span>
+                                <h3 class="text-lg font-bold text-white">نصف قطر أفق الحدث (Schwarzschild Radius)</h3>
+                                <div class="equation-box p-2.5 rounded-lg text-xs text-cyan-300">
+                                    R_s = 2GM / c²
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <label class="block text-xs text-slate-300">كتلة الجرم (بمضاعفات كتلة الشمس M☉):</label>
+                                    <input type="number" id="srMassInput" min="1" max="1000000000" value="10" oninput="calculateAllPhysics()"
+                                        class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white font-mono text-sm focus:border-cyan-400 focus:outline-none">
+                                    <p class="text-[11px] text-slate-400">مثال: كتلة الشمس = 1 | ثقب مجرتنا = 4,000,000</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-space-950 border border-blue-600/40">
+                                <span class="text-xs text-slate-400 block">نصف قطر الثقب الأسود (R_s):</span>
+                                <span id="srResult" class="text-xl font-black text-blue-300 font-mono">29.53 km</span>
+                            </div>
+                        </div>
+
+                        <!-- Calculator 3: Mass-Energy Equivalence -->
+                        <div class="cosmic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600/40">تكافؤ الكتلة والطاقة</span>
+                                <h3 class="text-lg font-bold text-white">معادلة أينشتاين (E = mc²)</h3>
+                                <div class="equation-box p-2.5 rounded-lg text-xs text-cyan-300">
+                                    E = m · c²
+                                </div>
+                                <div class="space-y-2 pt-2">
+                                    <label class="block text-xs text-slate-300">الكتلة المتحولة لطاقة (بالكيلوغرام kg):</label>
+                                    <input type="number" id="emcMassInput" min="0.001" step="any" value="1" oninput="calculateAllPhysics()"
+                                        class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white font-mono text-sm focus:border-emerald-400 focus:outline-none">
+                                    <p class="text-[11px] text-slate-400">1 كجم من المادة يكافئ طاقة هائلة تكفي لتشغيل دولة كاملة لشهور.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-space-950 border border-emerald-600/40">
+                                <span class="text-xs text-slate-400 block">الطاقة الناتجة بالجول (Joules):</span>
+                                <span id="emcResult" class="text-lg font-black text-emerald-300 font-mono">8.99 × 10¹⁶ J</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * 5. CREDIBLE RESEARCH & REFERENCES PAGE
+         * ========================================================================= */
+        function renderResearchPage() {
+            return `
+            <div class="view-section space-y-8">
+                <div class="cosmic-card rounded-3xl p-6 sm:p-8 border border-purple-500/30">
+                    <h1 class="text-2xl sm:text-4xl font-black text-white mb-2">
+                        الأبحاث العلمية المحكّمة والمراجع الموثوقة
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        تستند جميع المعلومات والمعادلات في مشروع <span class="font-english text-cyan-300 font-bold">Cosmic Physics</span> إلى أوراق علمية منشورة في مجلات محكّمة ومؤسسات بحثية عالمية مرموقة.
+                    </p>
+                </div>
+
+                <!-- Research Papers List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${RESEARCH_PAPERS.map(paper => {
+                        const statusObj = paper.type === 'FACT' ? STATUS_TYPES.FACT : STATUS_TYPES.HYPOTHESIS;
+                        return `
+                        <article class="cosmic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-space-900 text-cyan-300 border border-cyan-500/30">
+                                        ${paper.field}
+                                    </span>
+                                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${statusObj.badgeClass}">
+                                        ${paper.type === 'FACT' ? 'حقيقة / رصد مثبت' : 'نموذج نظري'}
+                                    </span>
+                                </div>
+
+                                <h2 class="font-english text-lg font-bold text-white leading-snug" dir="ltr">
+                                    ${paper.title}
+                                </h2>
+
+                                <div class="font-english text-xs text-purple-300" dir="ltr">
+                                    ${paper.author} (${paper.year}) &bull; <span class="italic text-slate-400">${paper.journal}</span>
+                                </div>
+
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    ${paper.summary}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-slate-500">Peer-Reviewed Source</span>
+                                <a href="${paper.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cyan-400 hover:text-cyan-300">
+                                    رابط المرجع العلمي &nearr;
+                                </a>
+                            </div>
+                        </article>
+                        `;
+                    }).join('')}
+                </div>
+
+                <!-- Trusted Scientific Institutions -->
+                <section class="cosmic-card rounded-2xl p-6 sm:p-8 space-y-4">
+                    <h2 class="text-xl font-bold text-white">المؤسسات وقواعد البيانات العلمية المعتمدة</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-xl bg-space-950/90 border border-blue-500/30">
+                            <h3 class="font-english font-bold text-blue-400">NASA Astrophysics</h3>
+                            <p class="text-xs text-slate-400 mt-1">وكالة الفضاء الأمريكية للبيانات الفلكية وتلسكوبات هابل وجيمس ويب.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-950/90 border border-purple-500/30">
+                            <h3 class="font-english font-bold text-purple-400">CERN</h3>
+                            <p class="text-xs text-slate-400 mt-1">المنظمة الأوروبية للأبحاث النووية ومصادم الهادرونات الكبير.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-950/90 border border-cyan-500/30">
+                            <h3 class="font-english font-bold text-cyan-400">arXiv.org (Cornell)</h3>
+                            <p class="text-xs text-slate-400 mt-1">الأرشيف المفتوح للأبحاث الفيزيائية والرياضية المحكمة.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-950/90 border border-emerald-500/30">
+                            <h3 class="font-english font-bold text-emerald-400">Nature Physics / PRL</h3>
+                            <p class="text-xs text-slate-400 mt-1">أبرز الدوريات العلمية العالمية لنشر الاكتشافات الفيزيائية.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * 6. ABOUT PROJECT & MANDATORY CREDITS PAGE
+         * ========================================================================= */
+        function renderAboutPage() {
+            return `
+            <div class="view-section space-y-8">
+                <!-- Project Identity & Credits Hero -->
+                <section class="cosmic-card rounded-3xl p-6 sm:p-10 border border-purple-500/40 relative overflow-hidden">
+                    <div class="max-w-3xl space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-purple-950 border border-purple-500/40 text-xs font-bold text-cyan-300">
+                            بطاقة التعريف الأكاديمية للمشروع
+                        </span>
+                        <h1 class="text-3xl sm:text-5xl font-black text-white">
+                            مشروع <span class="font-english bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">Cosmic Physics</span>
+                        </h1>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            مشروع علمي مدرسي متكامل يهدف إلى تبسيط وتوثيق مفاهيم الفيزياء الكونية الحديثة باللغة العربية مع دمج المصطلحات الإنجليزية الدقيقة، وتقديم تجربة تفاعلية تجمع بين المعادلات الرياضية، المحاكاة البصرية لانحناء الزمكان، والمنهجية العلمية الصارمة في التفريق بين الحقائق المثبتة والفرضيات النظرية.
+                        </p>
+                    </div>
+
+                    <!-- Mandatory Credits Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                        <div class="p-5 rounded-2xl bg-space-950/90 border border-purple-500/40 shadow-lg">
+                            <span class="text-xs text-cyan-400 font-bold block mb-1">إعداد الطالب</span>
+                            <span class="text-lg font-extrabold text-white">إسماعيل حسين الزهراني</span>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-space-950/90 border border-purple-500/40 shadow-lg">
+                            <span class="text-xs text-purple-400 font-bold block mb-1">إشراف المعلم</span>
+                            <span class="text-lg font-extrabold text-white">محمد بركي الجدعاني</span>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-space-950/90 border border-blue-500/40 shadow-lg">
+                            <span class="text-xs text-blue-400 font-bold block mb-1">الصف الدراسي</span>
+                            <span class="text-lg font-extrabold text-white">الأول الثانوي</span>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-space-950/90 border border-indigo-500/40 shadow-lg">
+                            <span class="text-xs text-indigo-400 font-bold block mb-1">الفصل</span>
+                            <span class="text-lg font-extrabold text-white">الخامس</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project Objectives & Methodology -->
+                <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="cosmic-card rounded-2xl p-6 space-y-2">
+                        <div class="text-2xl">🎯</div>
+                        <h2 class="text-lg font-bold text-white">الأمانة العلمية والدقة</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            تصنيف كل مجال فيزيائي بوضوح تام إلى "حقيقة علمية مثبتة" أو "فرضية نظرية" لضمان بناء وعي علمي رصين بعيداً عن الخلط بين الخيال العلمي والفيزياء التجريبية.
+                        </p>
+                    </div>
+                    <div class="cosmic-card rounded-2xl p-6 space-y-2">
+                        <div class="text-2xl">🌐</div>
+                        <h2 class="text-lg font-bold text-white">ثنائية اللغة العلمية</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            تقديم الشرح بلغة عربية فصيحة وسلسة مع إرفاق كل مصطلح بمقابله الإنجليزي المعتمد عالمياً لتهيئة الطالب للبحث الأكاديمي.
+                        </p>
+                    </div>
+                    <div class="cosmic-card rounded-2xl p-6 space-y-2">
+                        <div class="text-2xl">⚛️</div>
+                        <h2 class="text-lg font-bold text-white">التعلم التفاعلي والمحاكاة</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            تحويل المعادلات المجردة إلى نماذج بصرية حية تحاكي انحناء نسيج الزمكان وحسابات النسبية الخاصة والعامة.
+                        </p>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        /* =========================================================================
+         * CANVAS VISUALIZATION 1: HERO SPACETIME CURVATURE ANIMATION
+         * ========================================================================= */
+        function initHeroSpacetimeCanvas() {
+            const canvas = document.getElementById('heroSpacetimeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            }
+            resize();
+
+            let angle = 0;
+
+            function draw() {
+                if (currentView !== 'home') return;
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const cx = w / 2;
+                const cy = h / 2;
+                const cols = 18;
+                const rows = 12;
+                const cellW = w / cols;
+                const cellH = h / rows;
+
+                // Draw warped spacetime grid
+                ctx.lineWidth = 1;
+                for (let i = 0; i <= cols; i++) {
+                    ctx.beginPath();
+                    for (let j = 0; j <= rows; j++) {
+                        const gx = i * cellW;
+                        const gy = j * cellH;
+                        const dx = gx - cx;
+                        const dy = gy - cy;
+                        const dist = Math.sqrt(dx * dx + dy * dy) + 1;
+                        const pull = Math.min(42, 2400 / (dist + 28));
+                        const wx = gx - (dx / dist) * pull * 0.45;
+                        const wy = gy - (dy / dist) * pull * 0.45 + pull * 0.55;
+
+                        if (j === 0) ctx.moveTo(wx, wy);
+                        else ctx.lineTo(wx, wy);
+                    }
+                    ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
+                    ctx.stroke();
+                }
+
+                for (let j = 0; j <= rows; j++) {
+                    ctx.beginPath();
+                    for (let i = 0; i <= cols; i++) {
+                        const gx = i * cellW;
+                        const gy = j * cellH;
+                        const dx = gx - cx;
+                        const dy = gy - cy;
+                        const dist = Math.sqrt(dx * dx + dy * dy) + 1;
+                        const pull = Math.min(42, 2400 / (dist + 28));
+                        const wx = gx - (dx / dist) * pull * 0.45;
+                        const wy = gy - (dy / dist) * pull * 0.45 + pull * 0.55;
+
+                        if (i === 0) ctx.moveTo(wx, wy);
+                        else ctx.lineTo(wx, wy);
+                    }
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+                    ctx.stroke();
+                }
+
+                // Draw Central Massive Celestial Body / Black Hole
+                const grad = ctx.createRadialGradient(cx, cy + 12, 4, cx, cy + 12, 42);
+                grad.addColorStop(0, '#000000');
+                grad.addColorStop(0.45, '#7C3AED');
+                grad.addColorStop(0.75, 'rgba(56, 189, 248, 0.45)');
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, cy + 12, 42, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#04040A';
+                ctx.beginPath();
+                ctx.arc(cx, cy + 12, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Orbiting Photon / Planet
+                angle += 0.025;
+                const orbitRx = 78;
+                const orbitRy = 34;
+                const px = cx + Math.cos(angle) * orbitRx;
+                const py = (cy + 12) + Math.sin(angle) * orbitRy;
+
+                ctx.fillStyle = '#38BDF8';
+                ctx.beginPath();
+                ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                simAnimationFrame = requestAnimationFrame(draw);
+            }
+
+            draw();
+        }
+
+        /* =========================================================================
+         * CANVAS VISUALIZATION 2: INTERACTIVE SPACETIME CURVATURE LAB
+         * ========================================================================= */
+        let labParticles = [];
+
+        function spawnTestParticle(customX = null, customY = null) {
+            const canvas = document.getElementById('labSpacetimeCanvas');
+            if (!canvas) return;
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            const x = customX !== null ? customX : cx + (Math.random() > 0.5 ? 120 : -120);
+            const y = customY !== null ? customY : cy - 70;
+
+            const dx = x - cx;
+            const dy = y - cy;
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            const mass = Number(document.getElementById('massSlider')?.value || 65);
+            const speed = Math.sqrt((mass * 18) / dist);
+
+            // Tangential velocity for stable/elliptical orbit
+            const vx = (-dy / dist) * speed;
+            const vy = (dx / dist) * speed;
+
+            const colors = ['#38BDF8', '#C084FC', '#34D399', '#FBBF24'];
+            labParticles.push({
+                x, y, vx, vy,
+                trail: [],
+                color: colors[labParticles.length % colors.length]
+            });
+        }
+
+        function clearParticles() {
+            labParticles = [];
+        }
+
+        function initInteractiveSpacetimeLab() {
+            const canvas = document.getElementById('labSpacetimeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const massSlider = document.getElementById('massSlider');
+            const gridSlider = document.getElementById('gridSlider');
+            const massLabel = document.getElementById('massValueLabel');
+            const gridLabel = document.getElementById('gridValueLabel');
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Seed initial orbiting particles
+            labParticles = [];
+            spawnTestParticle(canvas.width / 2 + 110, canvas.height / 2);
+            spawnTestParticle(canvas.width / 2 - 155, canvas.height / 2 + 20);
+
+            // Click/Touch to launch particle
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                spawnTestParticle(e.clientX - rect.left, e.clientY - rect.top);
+            });
+
+            function updateAndDraw() {
+                if (currentView !== 'lab') return;
+
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+
+                const mass = Number(massSlider.value);
+                const cols = Number(gridSlider.value);
+                const rows = Math.round(cols * (h / w));
+
+                massLabel.textContent = `${mass} M☉`;
+                gridLabel.textContent = `${cols} × ${rows}`;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const cellW = w / cols;
+                const cellH = h / rows;
+
+                // Draw Dynamic Warped Spacetime Grid
+                ctx.lineWidth = 1;
+                for (let i = 0; i <= cols; i++) {
+                    ctx.beginPath();
+                    for (let j = 0; j <= rows; j++) {
+                        const gx = i * cellW;
+                        const gy = j * cellH;
+                        const dx = gx - cx;
+                        const dy = gy - cy;
+                        const dist = Math.sqrt(dx * dx + dy * dy) + 1;
+                        const pull = Math.min(75, (mass * 55) / (dist + 35));
+                        const wx = gx - (dx / dist) * pull * 0.4;
+                        const wy = gy - (dy / dist) * pull * 0.4 + pull * 0.65;
+
+                        if (j === 0) ctx.moveTo(wx, wy);
+                        else ctx.lineTo(wx, wy);
+                    }
+                    ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
+                    ctx.stroke();
+                }
+
+                for (let j = 0; j <= rows; j++) {
+                    ctx.beginPath();
+                    for (let i = 0; i <= cols; i++) {
+                        const gx = i * cellW;
+                        const gy = j * cellH;
+                        const dx = gx - cx;
+                        const dy = gy - cy;
+                        const dist = Math.sqrt(dx * dx + dy * dy) + 1;
+                        const pull = Math.min(75, (mass * 55) / (dist + 35));
+                        const wx = gx - (dx / dist) * pull * 0.4;
+                        const wy = gy - (dy / dist) * pull * 0.4 + pull * 0.65;
+
+                        if (i === 0) ctx.moveTo(wx, wy);
+                        else ctx.lineTo(wx, wy);
+                    }
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                    ctx.stroke();
+                }
+
+                // Central Mass Gravity Well
+                const coreRadius = Math.max(14, mass * 0.22);
+                const aura = ctx.createRadialGradient(cx, cy + 15, coreRadius * 0.4, cx, cy + 15, coreRadius * 2.8);
+                aura.addColorStop(0, '#04040A');
+                aura.addColorStop(0.45, '#9333EA');
+                aura.addColorStop(0.75, 'rgba(37, 99, 235, 0.4)');
+                aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(cx, cy + 15, coreRadius * 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#04040A';
+                ctx.beginPath();
+                ctx.arc(cx, cy + 15, coreRadius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Update & Render Orbiting Test Particles
+                for (let k = labParticles.length - 1; k >= 0; k--) {
+                    const p = labParticles[k];
+                    const dx = cx - p.x;
+                    const dy = (cy + 15) - p.y;
+                    const distSq = dx * dx + dy * dy;
+                    const dist = Math.sqrt(distSq);
+
+                    // Event Horizon Capture
+                    if (dist < coreRadius) {
+                        labParticles.splice(k, 1);
+                        continue;
+                    }
+
+                    const force = (mass * 18) / Math.max(distSq, 400);
+                    p.vx += (dx / dist) * force;
+                    p.vy += (dy / dist) * force;
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    p.trail.push({ x: p.x, y: p.y });
+                    if (p.trail.length > 35) p.trail.shift();
+
+                    // Draw Trail
+                    ctx.beginPath();
+                    p.trail.forEach((pt, idx) => {
+                        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    });
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    // Draw Particle
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                simAnimationFrame = requestAnimationFrame(updateAndDraw);
+            }
+
+            updateAndDraw();
+        }
+
+        /* =========================================================================
+         * PHYSICS CALCULATORS ENGINE
+         * ========================================================================= */
+        function calculateAllPhysics() {
+            // 1. Relativistic Time Dilation
+            const tInput = document.getElementById('tdTimeInput');
+            const vInput = document.getElementById('tdVelInput');
+            if (tInput && vInput) {
+                const t = Number(tInput.value);
+                const vPercent = Number(vInput.value);
+                document.getElementById('tdTimeVal').textContent = t;
+                document.getElementById('tdVelVal').textContent = `${vPercent}%`;
+
+                const vRatio = vPercent / 100;
+                const gamma = 1 / Math.sqrt(1 - (vRatio * vRatio));
+                const tPrime = t * gamma;
+                document.getElementById('tdResult').textContent = `${tPrime.toFixed(2)} سنة`;
+            }
+
+            // 2. Schwarzschild Radius: R_s = 2GM / c^2 (approx 2.953 km per Solar Mass)
+            const srInput = document.getElementById('srMassInput');
+            if (srInput) {
+                const solarMasses = Math.max(0, Number(srInput.value));
+                const rsKm = solarMasses * 2.95325;
+                document.getElementById('srResult').textContent = rsKm >= 1000000 
+                    ? `${(rsKm / 1000000).toFixed(2)} مليون km` 
+                    : `${rsKm.toLocaleString('en-US', { maximumFractionDigits: 2 })} km`;
+            }
+
+            // 3. Mass-Energy Equivalence: E = mc^2
+            const emcInput = document.getElementById('emcMassInput');
+            if (emcInput) {
+                const massKg = Math.max(0, Number(emcInput.value));
+                const c = 299792458;
+                const energyJoules = massKg * c * c;
+                document.getElementById('emcResult').textContent = energyJoules === 0 
+                    ? '0 J' 
+                    : `${energyJoules.toExponential(2)} J`;
+            }
+        }
+
+        // Initialize Default View on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
